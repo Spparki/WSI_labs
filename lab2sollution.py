@@ -1,0 +1,1 @@
+# sollution to WSI lab2 Jakub Bałenkowski
