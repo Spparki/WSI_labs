@@ -2,7 +2,7 @@ import games.dots_and_boxes as DandB
 import numpy as np
 from lab2sollution import minimax, best_move_max, best_move_min
 
-def simulate_game(depth=6, verbose: bool = True):
+def simulate_game(depth=5, verbose: bool = True):
     """
     Simulate a full game of Dots and Boxes with AI vs AI.
 
@@ -12,14 +12,14 @@ def simulate_game(depth=6, verbose: bool = True):
     """
     player_1 = DandB.Player("1")
     player_2 = DandB.Player("2")
-    state = DandB.DotsAndBoxesState(player_1, player_2, 5)
+    state = DandB.DotsAndBoxesState(player_1, player_2, 4)
     current_player = player_1  # gracz 1 = max
 
     while not state.is_finished():
         if current_player == player_1:
-            move = best_move_max(state, depth)
+            move = best_move_max(state, depth+2)
         else:
-            move = best_move_min(state, depth)
+            move = best_move_min(state, depth-1)
 
         # Wykonanie ruchu
         state = state.make_move(move)
