@@ -11,4 +11,13 @@ def load_data():
     return (df.head(), df.info())
 
 
-print(load_data())
+def discretise_data(df):
+    continuous_cols = ["age", "weight", "height", "ap_hi", "ap_lo"]
+    for col in continuous_cols:
+        df[col + '_bin'] = pd.qcut(df[col], q=4, labels=False, duplicates="drop")
+    df = df.drop(columns=continuous_cols)
+    return df
+
+
+loaded_data = load_data()
+discr_data = discretise_data(loaded_data)
